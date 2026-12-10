@@ -57,8 +57,13 @@ def _build_dump_metadata_ttl(
     begin_iri = f"{dataset_iri}/dump-begin/{version}"
     end_iri = f"{dataset_iri}/dump-end/{version}"
     file_iri = f"{dataset_iri}/dump-file/{version}"
-    license_iri = "https://purls.helmholtz-metadaten.de/msekg/17453312603732"
-    creator_iri = "https://purls.helmholtz-metadaten.de/msekg/17458299010501"
+    # msekg entity IRIs live under the namespace the published graph mints in.
+    # The old "purls.helmholtz-metadaten.de/msekg/" prefix resolves to nothing on
+    # the endpoint, so these two references dangled in every archived dump.
+    # (Note: purls.helmholtz-metadaten.de/mwo/ IS correct for MWO class IRIs.)
+    MSEKG_NS = "https://nfdi.fiz-karlsruhe.de/matwerk/msekg/"
+    license_iri = MSEKG_NS + "17451558370464"  # CC BY 4.0 (was: MIT License)
+    creator_iri = MSEKG_NS + "17458299010501"  # NFDI-MatWerk
 
     desc_text = (
         f"RDF dump of named graph: {dataset_iri}\\n"

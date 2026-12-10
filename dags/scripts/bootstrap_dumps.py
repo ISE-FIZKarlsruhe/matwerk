@@ -144,8 +144,11 @@ def build_metadata_ttl(graph_name: str, version: str, publish_date: str, stats: 
     desc_iri = f"{dataset_iri}/dump-description"
     version_iri = f"{dataset_iri}/dump-version/{version}"
     id_iri = f"{dataset_iri}/dump-identifier/{version}"
-    license_iri = "https://purls.helmholtz-metadaten.de/msekg/17453312603732"
-    creator_iri = "https://purls.helmholtz-metadaten.de/msekg/17458299010501"
+    # msekg entity IRIs live under the namespace the published graph mints in;
+    # the old "purls.helmholtz-metadaten.de/msekg/" prefix resolves to nothing.
+    MSEKG_NS = "https://nfdi.fiz-karlsruhe.de/matwerk/msekg/"
+    license_iri = MSEKG_NS + "17451558370464"  # CC BY 4.0 (was: MIT License)
+    creator_iri = MSEKG_NS + "17458299010501"  # NFDI-MatWerk
 
     desc_text = (
         f"RDF dump of named graph: {dataset_iri}\\n"

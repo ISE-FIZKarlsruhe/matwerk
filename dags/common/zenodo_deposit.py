@@ -156,7 +156,11 @@ def build_zenodo_metadata(
             {"name": "NFDI-MatWerk Community", "type": "Other"},
         ],
         "access_right": "open",
-        "license": "MIT",
+        # The deposit holds RDF data, not software: CC BY 4.0, matching the paper
+        # and the Zenodo record. MIT is a software licence and does not fit data.
+        # "cc-by-4.0" is the exact id Zenodo's licence vocabulary accepts; the
+        # spellings "CC-BY-4.0", "cc-by" and "MIT" are not in it.
+        "license": "cc-by-4.0",
         "version": version,
         "publication_date": publish_date,
         "keywords": [

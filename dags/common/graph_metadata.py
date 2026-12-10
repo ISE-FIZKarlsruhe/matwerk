@@ -112,8 +112,13 @@ def build_metadata_ttl(f: GraphPublishFacts) -> str:
     url_iri  = f"{f.graph_root}/url"
     id_iri   = f"{f.graph_root}/identifier"
     pub_iri  = f"{f.graph_root}/publisher"
-    license_iri  = "https://purls.helmholtz-metadaten.de/msekg/17453312603732" # MIT license
-    creator_iri  = "https://purls.helmholtz-metadaten.de/msekg/17458299010501" # NFDI-MatWerk
+    # Entity IRIs must use the namespace the published graph actually mints in.
+    # The former "https://purls.helmholtz-metadaten.de/msekg/" prefix resolves to
+    # nothing on the endpoint (0 subjects, against 7,749 under MSEKG_NS), so both
+    # references below used to dangle in every release.
+    MSEKG_NS = "https://nfdi.fiz-karlsruhe.de/matwerk/msekg/"
+    license_iri  = MSEKG_NS + "17451558370464"  # CC BY 4.0 (was: MIT License)
+    creator_iri  = MSEKG_NS + "17458299010501"  # NFDI-MatWerk
 
     stats = f.stats
     desc_value = (
