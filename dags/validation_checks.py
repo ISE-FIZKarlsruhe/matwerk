@@ -333,24 +333,52 @@ def validation_checks():
         # reported for lacking an institution name. SHACL here is meant to
         # police what WE assert, so the ontology's terms are taken back out.
         ont_path = os.path.join(data_dir, "ontology.owl")
-        data_for_shacl = merged_ttl
-        if os.path.exists(ont_path):
-            import rdflib
 
-            data_g = rdflib.Graph()
-            data_g.parse(merged_ttl, format="turtle")
-            before = len(data_g)
+        import rdflib
+
+        def load_graph(path: str) -> "rdflib.Graph":
+            """Parse Turtle, falling back to TriG.
+
+            A harvested file can arrive as TriG even when it is named .ttl: the
+            Zenodo harvester wraps each deposit's content in a named-graph
+            block, which the Turtle parser rejects at the opening brace with
+            "expected '.' or '}' or ']' at end of statement". SHACL constrains
+            triples rather than quads, so the named graphs are flattened into
+            one graph for validation.
+            """
+            g = rdflib.Graph()
+            try:
+                g.parse(path, format="turtle")
+                return g
+            except Exception as exc:                      # noqa: BLE001
+                ds = rdflib.Dataset()
+                ds.parse(path, format="trig")
+                for s, p, o, _ctx in ds.quads((None, None, None, None)):
+                    g.add((s, p, o))
+                print(f"  {os.path.basename(path)} is not flat Turtle "
+                      f"({type(exc).__name__}); parsed as TriG, flattened "
+                      f"{len(g)} triples out of its named graphs")
+                return g
+
+        data_g = load_graph(merged_ttl)
+        before = len(data_g)
+
+        if os.path.exists(ont_path):
             ont_g = rdflib.Graph()
             try:
                 ont_g.parse(ont_path)
                 for triple in ont_g:
                     data_g.remove(triple)
-                data_for_shacl = os.path.join(data_dir, "_shacl_data.ttl")
-                data_g.serialize(destination=data_for_shacl, format="turtle")
                 print(f"  ontology subtracted for SHACL: {before} -> {len(data_g)} triples")
             except Exception as exc:                      # noqa: BLE001
                 print(f"  could not subtract the ontology ({exc}); validating the merge as is")
-                data_for_shacl = merged_ttl
+
+        # pySHACL below is called with data_graph_format="turtle", so it must be
+        # handed flat Turtle whatever the input was. Serialise unconditionally
+        # rather than passing the original path through: the original may be
+        # TriG, which would fail there exactly as it failed here.
+        data_for_shacl = os.path.join(data_dir, "_shacl_data.ttl")
+        data_g.serialize(destination=data_for_shacl, format="turtle")
 
         out_dir = os.path.join(data_dir, "validation", "shacl")
         os.makedirs(out_dir, exist_ok=True)

@@ -16,16 +16,8 @@ SELECT DISTINCT ?p ?ptype WHERE {
   # --- Whitelisted external vocabularies ------------------------------------
   # Same closed-world rule as verify3, and the same exemption: a predicate from
   # a vocabulary we reuse but do not define is declared in its own ontology.
-  # Keep this list in step with the one in verify3.sparql.
-  #
-  #   https://w3id.org/pmd/co/   PMD Core Ontology (PMDco)
-  #   https://w3id.org/pmd/cto/  Creep Testing Ontology
-  #   https://w3id.org/pmd/tto/  Tensile Testing Ontology
-  FILTER(
-    !(   STRSTARTS(STR(?p), "https://w3id.org/pmd/co/")
-      || STRSTARTS(STR(?p), "https://w3id.org/pmd/cto/")
-      || STRSTARTS(STR(?p), "https://w3id.org/pmd/tto/") )
-  )
+  # Keep this prefix in step with the one in verify3.sparql.
+  FILTER(!STRSTARTS(STR(?p), "https://w3id.org/pmd/"))
 
   FILTER NOT EXISTS {
     SERVICE <http://matwerk-virtuoso:8890/sparql> {

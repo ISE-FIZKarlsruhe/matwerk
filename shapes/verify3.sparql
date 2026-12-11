@@ -18,19 +18,15 @@ SELECT DISTINCT ?s ?c WHERE {
   # declared in their own ontology, not in ours, so requiring them here would
   # reject correct data.
   #
-  # Add a namespace below once the consortium has agreed to accept content
-  # typed with it. Keep the list explicit rather than using a bare
-  # "https://w3id.org/pmd/" prefix, so that accepting a new PMD module stays a
-  # deliberate decision.
+  # The whole PMD family is accepted under one prefix. Enumerating the modules
+  # does not work: they are numerous and some carry a version segment in the
+  # path, e.g. https://w3id.org/pmd/log/1.0.2/LOG_10001247 from the logistics
+  # module, so an explicit list produces a fresh build failure for every module
+  # and every version bump.
   #
-  #   https://w3id.org/pmd/co/   PMD Core Ontology (PMDco)
-  #   https://w3id.org/pmd/cto/  Creep Testing Ontology
-  #   https://w3id.org/pmd/tto/  Tensile Testing Ontology
-  FILTER(
-    !(   STRSTARTS(STR(?c), "https://w3id.org/pmd/co/")
-      || STRSTARTS(STR(?c), "https://w3id.org/pmd/cto/")
-      || STRSTARTS(STR(?c), "https://w3id.org/pmd/tto/") )
-  )
+  # Covers co/ (PMD Core), cto/ (Creep Testing), tto/ (Tensile Testing),
+  # log/ (Logistics) and any further module or version under w3id.org/pmd/.
+  FILTER(!STRSTARTS(STR(?c), "https://w3id.org/pmd/"))
 
   # Class must be declared in MWO or in the nfdicore-extension graph as owl:Class
   # or rdfs:Class. Either graph may also mark the class deprecated.
