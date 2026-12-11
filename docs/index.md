@@ -212,7 +212,7 @@ If you use the MatWerk KG in your research, please cite it using the metadata in
                and Waitelonis, J{\"o}rg and Sack, Harald},
   title     = {The MatWerk Knowledge Graph (MatWerk KG)},
   url       = {https://github.com/ISE-FIZKarlsruhe/matwerk},
-  version   = {2.1.2},
+  version   = {2.2.2},
   date      = {2026-04-07},
 }
 ```
