@@ -10,6 +10,28 @@ SELECT DISTINCT ?s ?c WHERE {
   VALUES ?ctype { owl:Class rdfs:Class }
   ?c a ?ctype .
 
+  # --- Whitelisted external vocabularies ------------------------------------
+  # This check is a closed-world rule: it asserts that MWO and NFDIcore are the
+  # only vocabularies our content may be typed with. That is right for curated
+  # workbook content, but wrong for harvested RDF, which is legitimately typed
+  # with the vocabulary of the group that produced it. Those classes are
+  # declared in their own ontology, not in ours, so requiring them here would
+  # reject correct data.
+  #
+  # Add a namespace below once the consortium has agreed to accept content
+  # typed with it. Keep the list explicit rather than using a bare
+  # "https://w3id.org/pmd/" prefix, so that accepting a new PMD module stays a
+  # deliberate decision.
+  #
+  #   https://w3id.org/pmd/co/   PMD Core Ontology (PMDco)
+  #   https://w3id.org/pmd/cto/  Creep Testing Ontology
+  #   https://w3id.org/pmd/tto/  Tensile Testing Ontology
+  FILTER(
+    !(   STRSTARTS(STR(?c), "https://w3id.org/pmd/co/")
+      || STRSTARTS(STR(?c), "https://w3id.org/pmd/cto/")
+      || STRSTARTS(STR(?c), "https://w3id.org/pmd/tto/") )
+  )
+
   # Class must be declared in MWO or in the nfdicore-extension graph as owl:Class
   # or rdfs:Class. Either graph may also mark the class deprecated.
   FILTER NOT EXISTS {

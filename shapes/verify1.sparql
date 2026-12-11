@@ -8,10 +8,24 @@
 #  That's why we filter ?s to begin with our namespace.
 #
 
-SELECT ?s ?p ?o "Literals should not contain sole ORCID (OCRID must be IRI, not literal)" WHERE {
+SELECT ?s ?p ?o
+       ("ORCID must be an IRI, not a literal" AS ?message)
+WHERE {
   ?s ?p ?o .
-  FILTER regex(str(?s),"^https://purls.helmholtz-metadaten.de/msekg") .
+
+  # The entity namespace is the one the published graph actually mints in.
+  # This filter previously read "^https://purls.helmholtz-metadaten.de/msekg",
+  # a namespace with zero subjects on the endpoint against 7,749 under the one
+  # below, so the check matched nothing and could never fail. Note that
+  # purls.helmholtz-metadaten.de/mwo/ IS correct for MWO class IRIs -- only the
+  # msekg entity namespace was wrong.
+  FILTER regex(str(?s), "^https://nfdi\\.fiz-karlsruhe\\.de/matwerk/msekg/") .
+
   FILTER isLiteral(?o) .
-  FILTER regex(str(?o), "^https://orcid.org/\\d{4}-\\d{4}-\\d{4}-\\d{3}[0-9X]{1}$")
+
+  # Catch the bare identifier as well as the full URL form: either way the
+  # identifier cannot be joined across endpoints without a conversion step,
+  # which is the defect this check exists to find.
+  FILTER regex(str(?o), "^(https?://orcid\\.org/)?\\d{4}-\\d{4}-\\d{4}-\\d{3}[0-9Xx]$")
 }
 
