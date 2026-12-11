@@ -21,7 +21,7 @@ If you use this software or data, please cite it as:
   author    = {Norouzi, Ebrahim and Beygi Nasrabadi, Hossein and Singh, Gunjan and Algergawy, Alsayed and Waitelonis, J{\"o}rg and Sack, Harald},
   title     = {The MatWerk Knowledge Graph (MatWerk KG)},
   url       = {https://github.com/ISE-FIZKarlsruhe/matwerk},
-  version   = {2.1.2},
+  version   = {2.2.2},
   date      = {2026-03-11},
 }
 ```
