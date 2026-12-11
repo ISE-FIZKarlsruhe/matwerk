@@ -1,6 +1,86 @@
 {
-  "latest_version": "2.2.1",
+  "latest_version": "2.2.2",
   "releases": [
+    {
+      "version": "2.2.2",
+      "publish_date": "2026-12-11",
+      "mwo_version": "3.0.2",
+      "mwo_version_iri": "http://purls.helmholtz-metadaten.de/mwo/mwo.owl/3.0.2",
+      "zenodo_doi": "10.5281/zenodo.25095416",
+      "zenodo_url": "https://zenodo.org/records/25095416",
+      "graphs": [
+        {
+          "graph_name": "spreadsheets_assertions",
+          "graph_uri": "https://nfdi.fiz-karlsruhe.de/matwerk/spreadsheets_assertions",
+          "dump_file": "spreadsheets_assertions_v2.2.2.ttl",
+          "metadata_file": "spreadsheets_assertions_v2.2.2_metadata.ttl",
+          "stats": {
+            "triples": 40826,
+            "subjects": 9111,
+            "predicates": 102,
+            "objects": 20757,
+            "type_assertions": 11450,
+            "distinct_types": 130
+          }
+        },
+        {
+          "graph_name": "spreadsheets_inferences",
+          "graph_uri": "https://nfdi.fiz-karlsruhe.de/matwerk/spreadsheets_inferences",
+          "dump_file": "spreadsheets_inferences_v2.2.2.ttl",
+          "metadata_file": "spreadsheets_inferences_v2.2.2_metadata.ttl",
+          "stats": {
+            "triples": 65497,
+            "subjects": 5829,
+            "predicates": 62,
+            "objects": 8754,
+            "type_assertions": 37000,
+            "distinct_types": 160
+          }
+        },
+        {
+          "graph_name": "spreadsheets_validated",
+          "graph_uri": "https://nfdi.fiz-karlsruhe.de/matwerk/spreadsheets_validated",
+          "dump_file": "spreadsheets_validated_v2.2.2.ttl",
+          "metadata_file": "spreadsheets_validated_v2.2.2_metadata.ttl",
+          "stats": {
+            "triples": 80583,
+            "subjects": 6745,
+            "predicates": 121,
+            "objects": 13961,
+            "type_assertions": 43207,
+            "distinct_types": 177
+          }
+        },
+        {
+          "graph_name": "zenodo_validated",
+          "graph_uri": "https://nfdi.fiz-karlsruhe.de/matwerk/zenodo_validated",
+          "dump_file": "zenodo_validated_v2.2.2.ttl",
+          "metadata_file": "zenodo_validated_v2.2.2_metadata.ttl",
+          "stats": {
+            "triples": 37582,
+            "subjects": 4747,
+            "predicates": 102,
+            "objects": 6185,
+            "type_assertions": 18407,
+            "distinct_types": 119
+          }
+        },
+        {
+          "graph_name": "endpoints_validated",
+          "graph_uri": "https://nfdi.fiz-karlsruhe.de/matwerk/endpoints_validated",
+          "dump_file": "endpoints_validated_v2.2.2.ttl",
+          "metadata_file": "endpoints_validated_v2.2.2_metadata.ttl",
+          "stats": {
+            "triples": 18742,
+            "subjects": 4216,
+            "predicates": 77,
+            "objects": 11037,
+            "type_assertions": 2249,
+            "distinct_types": 41
+          }
+        }
+      ]
+    },
     {
       "version": "2.2.1",
       "publish_date": "2026-10-21",
